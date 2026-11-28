@@ -41,7 +41,7 @@
 
     function estimate(km, minutes, tunnels, type, luggage, pets) {
       const meterLow = meter(km, minutes * 0.15, type);
-      const meterHigh = meter(km * 1.15, minutes * 0.5 + 3, type);
+      const meterHigh = meter(km * 1.05, minutes * 0.25, type);
       const tolls = tunnels.map(k => [k, D.tolls[k].fee]);   // single tunnel fee for harbour crossings
       const tollTotal = tolls.reduce((a, [, f]) => a + f, 0);
       const surcharges = luggage * D.luggage + pets * D.pet;
