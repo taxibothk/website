@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="facebook-domain-verification" content="nqvu9s8khxjz0n6p6hkmg1ydvv3f3a" />
-<title>CallTaxi · Hong Kong taxis, booked in chat</title>
+<title>CallTaxi · Hong Kong taxis, booked in chat · AI KINGDOM LIMITED</title>
 <meta name="description" content="Book a Hong Kong taxi on Telegram. See an estimated fare range with the tunnel fee before you book, then pay the meter. Single tunnel fee, no booking fee.">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -62,12 +62,13 @@
       <div class="phone" aria-hidden="true">
         <div class="phone-bar"><img class="avatar" src="logo.png" alt=""><span data-t="mock_title">CallTaxi</span></div>
         <div class="chat">
-          <p class="bubble bot" data-t="mock_where"></p>
+          <p class="bubble bot" data-t="mock_where">🏁 Where to?</p>
           <p class="bubble me" data-t="mock_user1"></p>
-          <p class="bubble bot" data-t="mock_pickup"></p>
+          <p class="bubble bot" data-t="mock_pickup">📍 Where should we pick you up?</p>
           <p class="bubble me" data-t="mock_user2"></p>
-          <p class="bubble bot pre" data-t="mock_fare"></p>
-          <p class="bubble bot" data-t="mock_found"></p>
+          <p class="bubble bot pre" data-t="mock_fare">💵 Estimated fare: HK$112–134
+ • Western Harbour Crossing HK$25 (single tunnel fee)</p>
+          <p class="bubble bot" data-t="mock_found">✅ Driver found! Taxi AB1234, about 4 min away. Your ride PIN: 48213</p>
         </div>
       </div>
     </div>
@@ -90,7 +91,7 @@
   <section class="section tint" id="estimate">
     <div class="wrap">
       <h2 data-t="est_title">Fare estimator</h2>
-      <p class="sub" data-t="est_sub"></p>
+      <p class="sub" data-t="est_sub">Worked out from the official taxi meter table and the route, including tunnel tolls.</p>
       <div class="est">
         <form class="card est-form" id="est-form" autocomplete="off">
           <div class="field" data-stop="from">
@@ -125,7 +126,7 @@
           <p class="status" id="est-status" role="status"></p>
         </form>
         <div class="card est-result" id="est-result" aria-live="polite">
-          <div class="est-empty"><span class="ico">🧾</span><p data-t="est_placeholder"></p></div>
+          <div class="est-empty"><span class="ico">🧾</span><p data-t="est_placeholder">Choose a pickup and a destination to see the fare range, the tunnel on the route and any surcharges.</p></div>
         </div>
       </div>
     </div>
@@ -135,22 +136,22 @@
   <section class="section" id="fares">
     <div class="wrap">
       <h2 data-t="fares_title">Fares</h2>
-      <p class="sub" data-t="fares_sub"></p>
+      <p class="sub" data-t="fares_sub">You pay the taxi meter, set by the Transport Department. We add no booking fee and no mark-up.</p>
       <div class="grid2">
         <div class="card">
           <div class="table-wrap"><table class="tbl" id="meter-table"></table></div>
         </div>
         <div class="card">
           <h3 data-t="tunnel_title">Tunnel fees</h3>
-          <p class="small" data-t="tunnel_text"></p>
+          <p class="small" data-t="tunnel_text">Crossing the harbour, you pay a single tunnel fee of HK$25: the one-way toll only, not the HK$25 return toll. Other tolled tunnels are charged at the toll below. Lantau Link, Tseung Kwan O, Tseung Kwan O–Lam Tin, Central–Wan Chai Bypass and Tuen Mun–Chek Lap Kok are toll-free.</p>
           <div class="table-wrap"><table class="tbl" id="toll-table"></table></div>
         </div>
       </div>
       <div class="card extras">
         <h3 data-t="extras_title">Extras</h3>
         <ul>
-          <li data-t="extra_luggage"></li><li data-t="extra_animal"></li>
-          <li data-t="extra_wheelchair"></li><li data-t="extra_tip"></li>
+          <li data-t="extra_luggage">Luggage in the boot: HK$6 a piece</li><li data-t="extra_animal">Animals: HK$5 each</li>
+          <li data-t="extra_wheelchair">Wheelchairs and crutches: free</li><li data-t="extra_tip">Tips are optional. If no driver accepts quickly, you can add one.</li>
         </ul>
       </div>
     </div>
@@ -160,14 +161,14 @@
   <section class="section tint" id="airport">
     <div class="wrap">
       <h2 data-t="airport_title">Airport fares</h2>
-      <p class="sub" data-t="airport_sub"></p>
+      <p class="sub" data-t="airport_sub">From Hong Kong International Airport by urban (red) taxi. Estimated ranges, tunnel fee included. Add HK$6 for each piece of luggage in the boot.</p>
       <div class="tabs" role="tablist" id="region-tabs">
         <button role="tab" data-region="hk" data-t="region_hk">Hong Kong Island</button>
         <button role="tab" data-region="kln" data-t="region_kln">Kowloon</button>
         <button role="tab" data-region="nt" data-t="region_nt">New Territories &amp; Lantau</button>
       </div>
       <div class="card"><div class="table-wrap"><table class="tbl airport" id="airport-table"></table></div></div>
-      <p class="small muted" data-t="airport_note"></p>
+      <p class="small muted" data-t="airport_note">Worked out from the meter table and the usual route to the centre of each district. The meter decides the actual fare.</p>
     </div>
   </section>
 
@@ -189,7 +190,7 @@
     <div class="wrap band-inner">
       <div>
         <h2 data-t="drivers_title">Drive with CallTaxi</h2>
-        <p class="lead" data-t="drivers_sub"></p>
+        <p class="lead" data-t="drivers_sub">Ride requests near you, straight to your phone.</p>
         <a class="btn btn-light driver-link" href="#" data-t="drivers_cta">Register on Telegram</a>
       </div>
       <ol class="band-steps">
@@ -215,8 +216,8 @@
 <footer class="foot">
   <div class="wrap">
     <p class="brand small-brand">Call<b>Taxi</b></p>
-    <p data-t="footer_disclaimer"></p>
-    <p class="muted" data-t="footer_sources"></p>
+    <p data-t="footer_disclaimer">CallTaxi is an independent taxi booking service. Fares are estimates based on the Transport Department's taxi fare table; the taxi meter decides the fare.</p>
+    <p class="muted" data-t="footer_sources">Fare and toll data: Transport Department, HKSAR. Maps and places: © OpenStreetMap contributors.</p>
     <address class="muted biz">
       <b>CallTaxi</b> is operated by <b>AI KINGDOM LIMITED</b><br>
       CallTaxi 由 AI KINGDOM LIMITED 營運<br>
