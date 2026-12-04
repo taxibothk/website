@@ -109,7 +109,7 @@
           noloc: "Couldn't get your location. Move the map or search instead.", none: "No matches",
           unnamed: "Pinned spot", preview: "Preview: open this from the bot to send it.",
           failed: "Couldn't send it. Check your connection and tap Confirm again.",
-          sent: "✅ Sent. Go back to WhatsApp to carry on.", expired: "This map link has expired. Ask the bot for a new one.",
+          sent: "✅ Sent. Go back to WhatsApp to carry on.", backWa: "↩️ Back to WhatsApp", expired: "This map link has expired. Ask the bot for a new one.",
           rough: "Your phone only gave a rough location (up to {m} out). Turn on Precise Location for Telegram in your phone's settings, or move the pin yourself.",
           taxi: "Taxi stand", door: "Entrance", spotPickup: "Taxi pick-up point", spotDropoff: "Taxi drop-off point",
           star: "Recommended pickup point", spots: "tap ⭐ 🚕 🚖 🚪 to use that spot", use: "Use the nearby {what}: {name} ({m} m)",
@@ -119,7 +119,7 @@
           move: "移動地圖，把圖釘放在準確位置", finding: "正在定位…", noloc: "未能取得你的位置，請移動地圖或搜尋。",
           none: "找不到相符地點", unnamed: "已標記的位置", preview: "預覽模式：請從機械人開啟以傳送。",
           failed: "未能傳送，請檢查網絡後再按確認。",
-          sent: "✅ 已傳送，請返回 WhatsApp 繼續。", expired: "此地圖連結已過期，請向機械人索取新連結。",
+          sent: "✅ 已傳送，請返回 WhatsApp 繼續。", backWa: "↩️ 返回 WhatsApp", expired: "此地圖連結已過期，請向機械人索取新連結。",
           rough: "手機只提供了大概位置（誤差可達 {m}）。請在手機設定開啟 Telegram 的「精確位置」，或自行移動圖釘。",
           taxi: "的士站", door: "入口", spotPickup: "的士上落客點", spotDropoff: "的士落客點", star: "建議上車點",
           spots: "可按 ⭐ 🚕 🚖 🚪 使用該位置", use: "使用附近的{what}：{name}（{m} 米）",
@@ -129,7 +129,7 @@
           move: "移动地图，把图钉放在准确位置", finding: "正在定位…", noloc: "未能取得你的位置，请移动地图或搜索。",
           none: "找不到相符地点", unnamed: "已标记的位置", preview: "预览模式：请从机器人打开以发送。",
           failed: "未能发送，请检查网络后再按确认。",
-          sent: "✅ 已发送，请返回 WhatsApp 继续。", expired: "此地图链接已过期，请向机器人索取新链接。",
+          sent: "✅ 已发送，请返回 WhatsApp 继续。", backWa: "↩️ 返回 WhatsApp", expired: "此地图链接已过期，请向机器人索取新链接。",
           rough: "手机只提供了大概位置（误差可达 {m}）。请在手机设置开启 Telegram 的「精确位置」，或自行移动图钉。",
           taxi: "的士站", door: "入口", spotPickup: "的士上落客点", spotDropoff: "的士落客点", star: "建议上车点",
           spots: "可按 ⭐ 🚕 🚖 🚪 使用该位置", use: "使用附近的{what}：{name}（{m} 米）",
@@ -511,6 +511,7 @@
   }
 
   async function send() {
+    if (waDone) return openWhatsApp();   // the button is "Back to WhatsApp" now
     if (!placed) return;
     await naming;  // don't send a spot with the previous spot's name
     const c = map.getCenter();
@@ -526,12 +527,29 @@
   // itself, so it goes to the bot's server, signed with Telegram's initData; the bot then carries on the chat.
   const BACK = P.get("back");
   const WA = P.get("wa");   // WhatsApp: a one-off code from the bot instead of Telegram's signed initData
+  // Done: straight back to the WhatsApp chat (a browser tab can't close itself), with a button in case the
+  // phone asks first or blocks it.
+  let waDone = false;
+  function openWhatsApp() {
+    const to = (P.get("to") || "").replace(/\D/g, "");
+    location.href = "whatsapp://send" + (to ? "?phone=" + to : "");
+    setTimeout(() => { if (!document.hidden) location.href = "https://wa.me/" + to; }, 1500);
+  }
+  function backToWhatsApp() {
+    waDone = true;
+    $("status").textContent = TEXT.sent;
+    const b = $("confirm");
+    b.disabled = false;
+    b.textContent = TEXT.backWa;
+    b.style.display = "block";
+    openWhatsApp();
+  }
   async function postWa(pick) {
     $("confirm").disabled = true;
     try {
       const r = await fetch(BACK, { method: "POST", headers: { "Content-Type": "text/plain" },
                                     body: JSON.stringify({ wa: WA, pick }) });
-      if (r.ok) { $("confirm").style.display = "none"; $("status").textContent = TEXT.sent; return; }
+      if (r.ok) return backToWhatsApp();
       if (r.status === 401) { $("confirm").style.display = "none"; $("status").textContent = TEXT.expired; return; }
     } catch (e) {}
     $("confirm").disabled = false;
